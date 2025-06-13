@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <!-- Bootstrap first, then Tailwind, then custom -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-lg fixed w-full z-20 top-0 left-0 border-b border-gray-200">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a class="text-2xl font-bold text-gray-900 hover:text-blue-600 transition duration-300" href="#home">MyPortfolio</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="flex md:hidden">
+                    <button type="button" id="mobile-menu-button" class="text-gray-500 hover:text-gray-700 focus:outline-none focus:text-gray-700" aria-label="toggle menu">
+                        <svg viewBox="0 0 24 24" class="h-6 w-6 fill-current">
+                            <path fill-rule="evenodd" d="M4 5h16a1 1 0 0 1 0 2H4a1 1 0 1 1 0-2zm0 6h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2zm0 6h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2z"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Menu Items -->
+                <div class="hidden md:flex space-x-4 nav-links">
+                    <a class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition duration-150" href="#home">Home</a>
+                    <a class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition duration-150" href="#about">About</a>
+                    <a class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition duration-150" href="#skills">Skills</a>
+                    <a class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition duration-150" href="#projects">Projects</a>
+                    <a class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition duration-150" href="#experience">Experience</a>
+                    <a class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition duration-150" href="#contact">Contact</a>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu (hidden by default) -->
+        <div id="mobile-menu" class="md:hidden hidden">
+            <a href="#home" class="block py-2 px-4 text-sm hover:bg-gray-200">Home</a>
+            <a href="#about" class="block py-2 px-4 text-sm hover:bg-gray-200">About</a>
+            <a href="#skills" class="block py-2 px-4 text-sm hover:bg-gray-200">Skills</a>
+            <a href="#projects" class="block py-2 px-4 text-sm hover:bg-gray-200">Projects</a>
+            <a href="#experience" class="block py-2 px-4 text-sm hover:bg-gray-200">Experience</a>
+            <a href="#contact" class="block py-2 px-4 text-sm hover:bg-gray-200">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Home Section (Hero) -->
+    <section id="home" class="pt-20 md:pt-24 bg-gradient-to-r from-blue-500 to-indigo-600 text-white min-h-screen flex items-center">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">Welcome to My Portfolio</h1>
+            <p class="text-lg md:text-xl mb-8">Showcasing my journey and skills in web development.</p>
+            <!-- Placeholder for About Me brief / buttons -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title text-center mb-12">About Me</h2>
+            <div class="flex flex-wrap md:flex-nowrap items-center">
+                <!-- Left Side: Brief About Me -->
+                <div class="md:w-1/2 md:pr-8 mb-8 md:mb-0">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Hello, I'm [Your Name]</h3> <!-- TODO: Replace [Your Name] -->
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        I am a passionate and results-driven [Your Profession/Title, e.g., Web Developer, Software Engineer] with a strong foundation in creating user-friendly and efficient digital solutions. My journey in tech has been fueled by a constant desire to learn and adapt to new challenges. <!-- TODO: Replace [Your Profession/Title] -->
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        I specialize in [mention 1-2 key skills or areas, e.g., front-end development with React, building scalable APIs with Node.js] and I'm always excited to collaborate on projects that make a meaningful impact. When I'm not coding, I enjoy [mention a hobby or interest]. <!-- TODO: Update skills and hobby -->
+                    </p>
+                    <div class="flex space-x-4">
+                        <button id="hireMeBtn" class="btn-primary py-3 px-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
+                            Hire Me
+                        </button>
+                        <!--
+                        TODO: IMPORTANT - Replace 'assets/documents/resume_placeholder.pdf' with the actual path to your resume.
+                        Update 'YourName_CV.pdf' to your desired download filename.
+                        Make sure the resume file exists at the specified path.
+                    -->
+                        <a href="assets/documents/resume_placeholder.pdf" id="getCVBtn" class="btn-secondary py-3 px-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300" download="YourName_CV_Placeholder.pdf">
+                            Get CV
+                        </a>
+                    </div>
+                </div>
+                <!-- Right Side: Image or SVG -->
+                <div class="md:w-1/2 flex justify-center items-center">
+                    <!--
+                        TODO: Replace this placeholder with your actual image or SVG.
+                        Example for an image:
+                        <img src="assets/images/your-photo.jpg" alt="Your Name" class="rounded-lg shadow-xl object-cover w-full h-auto max-w-md">
+                    -->
+                    <div class="bg-gray-200 w-full max-w-md h-80 rounded-lg shadow-xl flex justify-center items-center">
+                        <span class="text-gray-500">Your Image / SVG Here</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title text-center mb-12">My Technical Skills</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Category: Languages -->
+                <div class="card-custom">
+                    <div class="card-custom-body">
+                        <h3 class="card-custom-title mb-4">Languages</h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li><strong>JavaScript:</strong> Proficient</li>
+                            <li><strong>Python:</strong> Intermediate</li>
+                            <li><strong>Java:</strong> Basic</li>
+                            <li><!-- Add more languages here --></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Category: Web Development -->
+                <div class="card-custom">
+                    <div class="card-custom-body">
+                        <h3 class="card-custom-title mb-4">Web Development</h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li><strong>HTML5 & CSS3:</strong> Proficient</li>
+                            <li><strong>React.js:</strong> Intermediate</li>
+                            <li><strong>Node.js & Express:</strong> Intermediate</li>
+                            <li><strong>Tailwind CSS:</strong> Proficient</li>
+                            <li><strong>Bootstrap 4:</strong> Proficient</li>
+                            <li><!-- Add more web skills here --></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Category: Databases -->
+                <div class="card-custom">
+                    <div class="card-custom-body">
+                        <h3 class="card-custom-title mb-4">Databases</h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li><strong>MongoDB:</strong> Proficient</li>
+                            <li><strong>SQL (PostgreSQL/MySQL):</strong> Intermediate</li>
+                            <li><strong>Firebase:</strong> Basic</li>
+                            <li><!-- Add more database skills here --></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Category: Testing -->
+                <div class="card-custom">
+                    <div class="card-custom-body">
+                        <h3 class="card-custom-title mb-4">Testing</h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li><strong>Jest:</strong> Intermediate</li>
+                            <li><strong>Cypress:</strong> Basic</li>
+                            <li><strong>Manual Testing:</strong> Proficient</li>
+                            <li><!-- Add more testing skills here --></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Category: Tools -->
+                <div class="card-custom">
+                    <div class="card-custom-body">
+                        <h3 class="card-custom-title mb-4">Developer Tools</h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li><strong>Git & GitHub:</strong> Proficient</li>
+                            <li><strong>Docker:</strong> Intermediate</li>
+                            <li><strong>VS Code:</strong> Proficient</li>
+                            <li><strong>Webpack:</strong> Basic</li>
+                            <li><!-- Add more tools here --></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Add more categories as needed -->
+                <div class="card-custom">
+                     <div class="card-custom-body">
+                        <h3 class="card-custom-title mb-4">Other Skills</h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li>Agile Methodologies: Proficient</li>
+                            <li>Problem Solving: Proficient</li>
+                            <li><!-- Add more other skills here --></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+            <p class="text-center text-gray-500 mt-10">
+                <em>(Feel free to edit these categories and skills, or add new ones to reflect your expertise.)</em>
+            </p>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title text-center mb-12">My Recent Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Project 1: Placeholder -->
+                <div class="card-custom">
+                    <!-- Placeholder for project image -->
+                    <div class="bg-gray-300 h-48 w-full flex items-center justify-center">
+                        <span class="text-gray-500">Project Image 1</span>
+                        <!-- Example: <img src="assets/images/project1.jpg" alt="Project 1" class="object-cover h-full w-full"> -->
+                    </div>
+                    <div class="card-custom-body">
+                        <h3 class="card-custom-title">Project Title One</h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            A brief description of Project One. This project aimed to solve [problem] by developing [solution]. Key technologies used include [Tech A, Tech B, Tech C].
+                        </p>
+                        <div class="mt-auto flex space-x-3">
+                            <a href="#" class="text-sm text-blue-500 hover:underline">Live Demo</a>
+                            <a href="#" class="text-sm text-blue-500 hover:underline">Source Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Placeholder -->
+                <div class="card-custom">
+                    <div class="bg-gray-300 h-48 w-full flex items-center justify-center">
+                        <span class="text-gray-500">Project Image 2</span>
+                        <!-- Example: <img src="assets/images/project2.jpg" alt="Project 2" class="object-cover h-full w-full"> -->
+                    </div>
+                    <div class="card-custom-body">
+                        <h3 class="card-custom-title">Project Title Two</h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            An overview of Project Two. This involved [task] and resulted in [outcome]. Built with [Tech X, Tech Y, Tech Z].
+                        </p>
+                        <div class="mt-auto flex space-x-3">
+                            <a href="#" class="text-sm text-blue-500 hover:underline">Live Demo</a>
+                            <a href="#" class="text-sm text-blue-500 hover:underline">Source Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Placeholder -->
+                <div class="card-custom">
+                    <div class="bg-gray-300 h-48 w-full flex items-center justify-center">
+                        <span class="text-gray-500">Project Image 3</span>
+                        <!-- Example: <img src="assets/images/project3.jpg" alt="Project 3" class="object-cover h-full w-full"> -->
+                    </div>
+                    <div class="card-custom-body">
+                        <h3 class="card-custom-title">Project Title Three</h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Details about Project Three. This project focused on [feature] using [framework/library]. It showcases skills in [Skill A, Skill B].
+                        </p>
+                        <div class="mt-auto flex space-x-3">
+                            <a href="#" class="text-sm text-blue-500 hover:underline">View Case Study</a>
+                            <!-- Or provide different links as appropriate -->
+                            <a href="#" class="text-sm text-blue-500 hover:underline">GitHub Repo</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <p class="text-center text-gray-500 mt-10">
+                <em>(Replace these placeholders with your actual projects. Update images, titles, descriptions, and links.)</em>
+            </p>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title text-center mb-12">My Professional Experience</h2>
+            <div class="space-y-12"> <!-- Using space-y for vertical stacking, can also use grid if preferred -->
+
+                <!-- Experience 1: Placeholder -->
+                <div class="card-custom md:flex"> <!-- Using flex for horizontal layout on medium screens and up -->
+                    <div class="md:w-1/4 p-4 flex flex-col items-center justify-center text-center border-b md:border-b-0 md:border-r border-gray-200">
+                        <h3 class="text-xl font-semibold text-gray-800">Company Name One</h3>
+                        <p class="text-sm text-blue-600 font-medium">Your Job Title Here</p>
+                        <p class="text-xs text-gray-500 mt-1">Jan 2022 - Present</p>
+                        <!-- Optionally, add company logo here:
+                        <img src="assets/images/company-logo1.png" alt="Company One Logo" class="w-20 h-auto mt-2">
+                        -->
+                    </div>
+                    <div class="md:w-3/4 p-6">
+                        <h4 class="font-semibold text-lg text-gray-700 mb-2">Key Responsibilities & Achievements:</h4>
+                        <ul class="list-disc list-inside text-gray-600 space-y-2 text-sm">
+                            <li>Developed and maintained web applications using [Technology A, B, C].</li>
+                            <li>Collaborated with cross-functional teams to define, design, and ship new features.</li>
+                            <li>Achieved [quantifiable achievement, e.g., 'a 15% reduction in page load time'] by implementing [specific action].</li>
+                            <li>Contributed to [specific project or initiative] which resulted in [positive outcome].</li>
+                            <li>Regularly participated in code reviews and provided constructive feedback.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experience 2: Placeholder -->
+                <div class="card-custom md:flex">
+                    <div class="md:w-1/4 p-4 flex flex-col items-center justify-center text-center border-b md:border-b-0 md:border-r border-gray-200">
+                        <h3 class="text-xl font-semibold text-gray-800">Company Name Two</h3>
+                        <p class="text-sm text-blue-600 font-medium">Previous Job Title</p>
+                        <p class="text-xs text-gray-500 mt-1">Mar 2020 - Dec 2021</p>
+                        <!-- <img src="assets/images/company-logo2.png" alt="Company Two Logo" class="w-20 h-auto mt-2"> -->
+                    </div>
+                    <div class="md:w-3/4 p-6">
+                        <h4 class="font-semibold text-lg text-gray-700 mb-2">Key Responsibilities & Achievements:</h4>
+                        <ul class="list-disc list-inside text-gray-600 space-y-2 text-sm">
+                            <li>Designed and implemented user interfaces for [type of application] using [Technology X, Y, Z].</li>
+                            <li>Worked closely with product managers and designers to translate requirements into technical specifications.</li>
+                            <li>Improved application performance by [specific improvement, e.g., 'optimizing database queries'].</li>
+                            <li>Successfully managed [a specific task or small project].</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Add more experience entries here by copying the structure above -->
+
+            </div>
+            <p class="text-center text-gray-500 mt-10">
+                <em>(Please update these entries with your actual work experience details.)</em>
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title text-center mb-12">Get In Touch</h2>
+            <div class="max-w-3xl mx-auto">
+                <p class="text-center text-gray-600 mb-8">
+                    I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+                    Feel free to reach out using the form below or through my email.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    <div class="text-center md:text-left">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Contact Information</h3>
+                        <p class="text-gray-600">
+                            <!-- TODO: Replace with your actual address or remove if not applicable -->
+                            123 Main Street<br>
+                            Anytown, USA 12345<br>
+                        </p>
+                        <p class="text-gray-600 mt-2">
+                            <strong>Email:</strong> <a href="mailto:your.email@example.com" class="text-blue-500 hover:underline">your.email@example.com</a> <!-- TODO: Replace with your email -->
+                        </p>
+                        <p class="text-gray-600 mt-1">
+                            <strong>Phone:</strong> (123) 456-7890 <!-- TODO: Replace with your phone or remove -->
+                        </p>
+                        <!-- Add social media links here if desired -->
+                        <div class="mt-4">
+                            <a href="#" class="text-blue-600 hover:text-blue-800 mr-3">LinkedIn</a>
+                            <a href="#" class="text-blue-600 hover:text-blue-800 mr-3">GitHub</a>
+                            <!-- Add more social links -->
+                        </div>
+                    </div>
+
+                    <!-- Simple Contact Form (Frontend Only) -->
+                    <form action="#" method="POST" class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                            <input type="text" name="name" id="name" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" placeholder="Your Name">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                            <input type="email" name="email" id="email" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" placeholder="you@example.com">
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-700">Subject</label>
+                            <input type="text" name="subject" id="subject" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" placeholder="Subject of your message">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+                            <textarea name="message" id="message" rows="4" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" placeholder="Your message..."></textarea>
+                        </div>
+                        <div>
+                            <button type="submit" class="w-full btn-primary py-3 px-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
+                                Send Message
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-500 text-center">
+                            <em>(Note: This is a front-end only form. No email will actually be sent.)</em>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-10">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2023 My Portfolio. All rights reserved. Designed with Tailwind CSS & Bootstrap.</p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="script.js"></script>
+
+<!-- Hire Me Modal -->
+<div id="hireMeModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full flex justify-center items-center hidden z-30">
+    <div class="bg-white p-8 rounded-lg shadow-xl w-11/12 md:w-1/2 lg:w-1/3 max-w-lg mx-auto">
+        <div class="flex justify-between items-center mb-4">
+            <h4 class="text-xl font-semibold text-gray-800">Contact Me</h4>
+            <button id="closeModalBtn" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+        </div>
+        <p class="text-gray-600 mb-6">
+            Thank you for your interest! Please feel free to reach out to me via email at <a href="mailto:your.email@example.com" class="text-blue-500 hover:underline">your.email@example.com</a> or connect with me on LinkedIn.
+            I'm excited to discuss potential opportunities or collaborations.
+        </p>
+        <p class="text-gray-600 mb-4">
+            <em>(You can customize this text later as per your needs.)</em>
+        </p>
+        <div class="text-right">
+            <button id="modalOkBtn" class="btn-primary py-2 px-4 rounded-md">OK</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

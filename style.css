@@ -1,0 +1,192 @@
+/* Import a professional font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* Apply the imported font */
+    padding-top: 70px; /* Adjusted for a slightly taller navbar */
+    color: #333; /* Default text color */
+    line-height: 1.6;
+}
+
+/* Navigation Bar Styling */
+nav {
+    transition: background-color 0.3s ease-in-out; /* Smooth transition for background change on scroll */
+}
+
+nav a {
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #007bff; /* Bootstrap primary color for hover, or a Tailwind equivalent */
+}
+
+/* Active Nav Link - If using JavaScript to set an 'active' class */
+/*
+nav a.active {
+    color: #007bff;
+    font-weight: 600;
+}
+*/
+
+/* Section Styling */
+section {
+    padding: 60px 0; /* Vertical padding for sections */
+    /* min-height: 100vh; /* This can sometimes be too much, adjust as needed */
+}
+
+section h2.section-title { /* Custom class for section titles */
+    font-size: 2.5rem; /* Larger font size for section titles */
+    font-weight: 700;
+    margin-bottom: 40px; /* Space below the title */
+    color: #2c3e50; /* A deep, professional blue/grey */
+    position: relative;
+    padding-bottom: 15px;
+}
+
+/* Underline effect for section titles */
+section h2.section-title::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 80px; /* Width of the underline */
+    height: 4px; /* Thickness of the underline */
+    background-color: #007bff; /* Or your theme's primary color */
+    border-radius: 2px;
+}
+
+
+/* Button Styling */
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    border-radius: 5px;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+    color: white;
+}
+
+.btn-secondary {
+    background-color: #6c757d; /* Bootstrap secondary color */
+    border-color: #6c757d;
+    color: white;
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    border-radius: 5px;
+}
+
+.btn-secondary:hover {
+    background-color: #545b62;
+    border-color: #545b62;
+    color: white;
+}
+
+/* Card styling (useful for projects, experience) */
+.card-custom {
+    background-color: #fff;
+    border: 1px solid #e9ecef; /* Light border */
+    border-radius: 0.5rem; /* Softer corners */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08); /* Subtle shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden; /* Ensures content respects border radius */
+}
+
+.card-custom:hover {
+    transform: translateY(-5px); /* Slight lift effect on hover */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.card-custom-body {
+    padding: 1.75rem;
+}
+
+.card-custom-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #343a40; /* Darker title color */
+    margin-bottom: 0.75rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    body {
+        padding-top: 58px; /* Adjust if nav height changes on mobile */
+    }
+
+    section h2.section-title {
+        font-size: 2rem;
+    }
+
+    .nav-links { /* Assuming you wrap your nav links in a div with this class for easier targeting */
+        text-align: center;
+    }
+    nav .md\:flex { /* Ensure mobile menu items are block and centered */
+        flex-direction: column;
+        align-items: center;
+    }
+    nav .md\:flex a {
+        padding: 10px 0;
+        width: 100%; /* Make nav links full width in mobile menu */
+    }
+}
+
+/* Professional Theme Enhancements */
+/* Light mode / Dark mode (basic example, can be expanded with JS) */
+/* body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+body.dark-mode section h2.section-title {
+    color: #f5f5f5;
+}
+body.dark-mode .card-custom {
+    background-color: #1e1e1e;
+    border-color: #333;
+}
+body.dark-mode .card-custom-title {
+    color: #f0f0f0;
+}
+body.dark-mode nav {
+    background-color: #1e1e1e !important; /* Important to override inline styles if any */
+/* } */
+
+/* Add a subtle background pattern or texture if desired */
+/*
+body {
+    background-image: url('path/to/subtle-pattern.png');
+}
+*/
+
+/* Ensure images are responsive */
+img, svg {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Modal Styling */
+#hireMeModal {
+    /* Tailwind's 'hidden' class handles display. Z-index is set inline. */
+    /* You can add transitions here if you want a fade-in/out effect,
+       but that would require more complex JS to handle display states.
+       For simplicity, direct show/hide is used. */
+}
+
+/* Ensure modal content is above the overlay */
+#hireMeModal > div { /* Targeting the direct child div (the modal box) */
+    position: relative;
+    z-index: 31; /* Higher than the modal background's z-index if it also had one */
+}
