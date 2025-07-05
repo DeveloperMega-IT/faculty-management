@@ -2,35 +2,35 @@
 import React from 'react';
 import styled from 'styled-components';
 import PageContainer from '../components/PageContainer';
-import ResumeButton from '../components/ResumeButton';
+// import ResumeButton from '../components/ResumeButton'; // Removed ResumeButton import
 
 const ContactWrapper = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2.5rem; /* Increased gap */
+  gap: 2.5rem;
 `;
 
 const ContactSection = styled.section`
   background-color: ${props => props.theme.cardBackgroundColor};
-  padding: 2.5rem; /* Increased padding */
-  border-radius: 12px; /* Softer radius */
-  box-shadow: 0 6px 18px rgba(0,0,0,0.08); /* Softer shadow */
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
   max-width: 700px;
   width: 100%;
 
   h2 {
     text-align: center;
     margin-top: 0;
-    margin-bottom: 2rem; /* More space below title */
-    font-size: 2rem; /* Larger title */
+    margin-bottom: 2rem;
+    font-size: 2rem;
   }
 `;
 
 const ContactForm = styled.form`
   display: flex;
   flex-direction: column;
-  gap: 1.5rem; /* Increased gap between form elements */
+  gap: 1.5rem;
 `;
 
 const FormGroup = styled.div`
@@ -39,7 +39,7 @@ const FormGroup = styled.div`
 `;
 
 const Label = styled.label`
-  margin-bottom: 0.6rem; /* More space for label */
+  margin-bottom: 0.6rem;
   font-weight: bold;
   color: ${props => props.theme.textColor};
   opacity: 0.9;
@@ -47,24 +47,24 @@ const Label = styled.label`
 `;
 
 const Input = styled.input`
-  padding: 0.9rem 1rem; /* Increased padding */
+  padding: 0.9rem 1rem;
   border: 1px solid ${props => props.theme.borderColor};
-  border-radius: 6px; /* Softer radius */
+  border-radius: 6px;
   font-size: 1rem;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 
   &:focus {
     outline: none;
     border-color: ${props => props.theme.primaryColor};
-    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2); /* Focus ring */
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
   }
 `;
 
 const TextArea = styled.textarea`
-  padding: 0.9rem 1rem; /* Increased padding */
+  padding: 0.9rem 1rem;
   border: 1px solid ${props => props.theme.borderColor};
-  border-radius: 6px; /* Softer radius */
-  min-height: 160px; /* Slightly taller */
+  border-radius: 6px;
+  min-height: 160px;
   font-size: 1rem;
   resize: vertical;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
@@ -72,16 +72,16 @@ const TextArea = styled.textarea`
   &:focus {
     outline: none;
     border-color: ${props => props.theme.primaryColor};
-    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2); /* Focus ring */
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
   }
 `;
 
 const SubmitButton = styled.button`
-  padding: 1rem 1.8rem; /* Larger button */
+  padding: 1rem 1.8rem;
   background-color: ${props => props.theme.primaryColor};
   color: white;
   border: none;
-  border-radius: 6px; /* Softer radius */
+  border-radius: 6px;
   cursor: pointer;
   font-size: 1.1rem;
   font-weight: bold;
@@ -99,23 +99,23 @@ const SubmitButton = styled.button`
 
 const SocialLinksSection = styled.div`
   text-align: center;
-  margin-top: 2.5rem; /* Increased margin */
-  padding-top: 1.5rem; /* Add padding for separation */
-  border-top: 1px solid ${props => props.theme.borderColor}; /* Separator line */
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid ${props => props.theme.borderColor};
 
   h3 {
     color: ${props => props.theme.textColor};
     opacity: 0.8;
-    margin-bottom: 1.5rem; /* Increased margin */
-    font-size: 1.3rem; /* Slightly larger */
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
   }
 `;
 
 const SocialLink = styled.a`
-  margin: 0 1rem; /* Increased margin */
+  margin: 0 1rem;
   color: ${props => props.theme.primaryColor};
   text-decoration: none;
-  font-size: 1.8rem; /* Larger icons if using icon fonts, or adjust as needed */
+  font-size: 1.8rem;
   transition: color 0.3s ease, transform 0.2s ease;
 
   &:hover {
@@ -174,7 +174,7 @@ const Contact = () => {
             </SocialLink>
           </SocialLinksSection>
         </ContactSection>
-        <ResumeButton filePath="/resume_placeholder.pdf" />
+        {/* <ResumeButton filePath="/resume_placeholder.pdf" /> Removed ResumeButton from here */}
       </ContactWrapper>
     </PageContainer>
   );

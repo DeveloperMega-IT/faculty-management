@@ -12,8 +12,8 @@ const mockTheme = {
   // Add other theme properties
 };
 
-// Mock ResumeButton
-jest.mock('../components/ResumeButton', () => () => <a href="/resume_placeholder.pdf" download>Mocked Resume Button</a>);
+// No longer mocking ResumeButton as it's removed
+// jest.mock('../components/ResumeButton', () => () => <a href="/resume_placeholder.pdf" download>Mocked Resume Button</a>);
 
 describe('Projects Page', () => {
   test('renders "Featured Projects" heading', () => {
@@ -52,13 +52,14 @@ describe('Projects Page', () => {
     expect(screen.getByText('Project Gamma Screenshot')).toBeInTheDocument();
   });
 
-  test('renders mocked ResumeButton', () => {
+  test('does not render ResumeButton', () => {
     render(
       <ThemeProvider theme={mockTheme}>
         <Projects />
       </ThemeProvider>
     );
-    expect(screen.getByText(/Mocked Resume Button/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Mocked Resume Button/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Download Resume/i })).not.toBeInTheDocument();
   });
 
   // Note: Testing for actual links (View Live, View Code) would require projects

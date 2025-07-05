@@ -2,35 +2,24 @@
 import React from 'react';
 import styled from 'styled-components';
 import PageContainer from '../components/PageContainer';
-import ResumeButton from '../components/ResumeButton';
+// import ResumeButton from '../components/ResumeButton'; // Removed ResumeButton import
 
 const ProjectsHeader = styled.div`
   display: flex;
-  justify-content: space-between;
+  justify-content: space-between; /* This will push h2 and button to opposite ends */
   align-items: center;
   margin-bottom: 1.5rem;
 
   h2 {
-    margin: 0;
+    margin: 0; /* Remove default margin from h2 */
   }
 
-  @media (max-width: 768px) {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-
-    h2 {
-      margin-bottom: 0.5rem;
-    }
-    a[download] {
-      margin-top: 0;
-    }
-  }
+  /* Removed responsive styles that handled ResumeButton as it's no longer here */
 `;
 
 const ProjectsGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Slightly larger minmax */
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 2rem;
 `;
 
@@ -39,7 +28,7 @@ const ProjectCard = styled.div`
   border: 1px solid ${props => props.theme.borderColor};
   border-radius: 8px;
   padding: 1.5rem;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08); /* Slightly enhanced shadow */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   display: flex;
   flex-direction: column;
@@ -47,23 +36,23 @@ const ProjectCard = styled.div`
 
 
   &:hover {
-    transform: translateY(-8px); /* More pronounced hover effect */
+    transform: translateY(-8px);
     box-shadow: 0 8px 16px rgba(0,0,0,0.12);
   }
 
   h3 {
     margin-top: 0;
     color: ${props => props.theme.primaryColor};
-    font-size: 1.4rem; /* Slightly larger title */
+    font-size: 1.4rem;
     margin-bottom: 0.75rem;
   }
 
   p {
-    font-size: 1rem; /* Standardized paragraph font size */
-    line-height: 1.7; /* Improved readability */
+    font-size: 1rem;
+    line-height: 1.7;
     color: ${props => props.theme.textColor};
     opacity: 0.85;
-    margin-bottom: 1.5rem; /* More space before links */
+    margin-bottom: 1.5rem;
     flex-grow: 1;
   }
 `;
@@ -82,14 +71,14 @@ const ProjectImagePlaceholder = styled.div`
 
 const ProjectLinksContainer = styled.div`
   margin-top: auto;
-  display: flex; /* Align links in a row */
-  gap: 1rem; /* Space between links */
+  display: flex;
+  gap: 1rem;
 `;
 
 
 const ProjectLink = styled.a`
   display: inline-block;
-  padding: 0.5rem 1rem; /* Add padding to make it more button-like */
+  padding: 0.5rem 1rem;
   background-color: ${props => props.theme.secondaryColor};
   color: white;
   text-decoration: none;
@@ -98,7 +87,7 @@ const ProjectLink = styled.a`
   transition: background-color 0.3s ease;
 
   &:hover {
-    background-color: ${props => props.theme.primaryColor}; /* Darken on hover */
+    background-color: ${props => props.theme.primaryColor};
     text-decoration: none;
   }
 `;
@@ -135,7 +124,7 @@ const Projects = () => {
     <PageContainer>
       <ProjectsHeader>
         <h2>Featured Projects</h2>
-        <ResumeButton filePath="/resume_placeholder.pdf" />
+        {/* ResumeButton was here, now removed */}
       </ProjectsHeader>
       <ProjectsGrid>
         {projectData.map(project => (

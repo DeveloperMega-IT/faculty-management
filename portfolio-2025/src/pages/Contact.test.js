@@ -12,14 +12,12 @@ const mockTheme = {
   // Add other theme properties
 };
 
-// Mock ResumeButton
-jest.mock('../components/ResumeButton', () => () => <a href="/resume_placeholder.pdf" download>Mocked Resume Button</a>);
-// Mock window.alert
+// No longer mocking ResumeButton
+// jest.mock('../components/ResumeButton', () => () => <a href="/resume_placeholder.pdf" download>Mocked Resume Button</a>);
 global.alert = jest.fn();
 
 describe('Contact Page', () => {
   beforeEach(() => {
-    // Clear alert mocks before each test
     global.alert.mockClear();
   });
 
@@ -57,13 +55,14 @@ describe('Contact Page', () => {
     expect(screen.getByRole('link', { name: /Twitter Profile/i })).toHaveAttribute('href', 'https://twitter.com/yourusername');
   });
 
-  test('renders mocked ResumeButton', () => {
+  test('does not render ResumeButton', () => {
     render(
       <ThemeProvider theme={mockTheme}>
         <Contact />
       </ThemeProvider>
     );
-    expect(screen.getByText(/Mocked Resume Button/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Mocked Resume Button/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Download Resume/i })).not.toBeInTheDocument();
   });
 
   test('form submission shows alert and resets form (placeholder behavior)', () => {
@@ -81,7 +80,6 @@ describe('Contact Page', () => {
     expect(global.alert).toHaveBeenCalledTimes(1);
     expect(global.alert).toHaveBeenCalledWith(expect.stringContaining("This is a placeholder form"));
 
-    // Check if form fields are reset
     expect(screen.getByLabelText(/Full Name/i).value).toBe('');
     expect(screen.getByLabelText(/Email Address/i).value).toBe('');
     expect(screen.getByLabelText(/Your Message/i).value).toBe('');

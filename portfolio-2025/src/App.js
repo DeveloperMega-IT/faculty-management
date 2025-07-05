@@ -6,23 +6,24 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Projects from './pages/Projects';
 import Contact from './pages/Contact';
+import Experience from './pages/Experience'; // Import Experience page
 import styled, { createGlobalStyle, ThemeProvider } from 'styled-components';
 
 const theme = {
-  primaryColor: '#3498db', // Example primary color
-  secondaryColor: '#2ecc71', // Example secondary color
-  backgroundColor: '#ffffff', // Light background
-  textColor: '#333333', // Dark text
+  primaryColor: '#3498db',
+  secondaryColor: '#2ecc71',
+  backgroundColor: '#ffffff',
+  textColor: '#333333',
   cardBackgroundColor: '#f9f9f9',
   borderColor: '#eeeeee',
-  headerFooterBg: '#2c3e50', // Darker for header/footer
+  headerFooterBg: '#2c3e50',
   headerFooterText: '#ecf0f1',
 };
 
 const GlobalStyle = createGlobalStyle`
   body {
     margin: 0;
-    font-family: 'Roboto', sans-serif; /* Using a common Google Font */
+    font-family: 'Roboto', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background-color: ${props => props.theme.backgroundColor};
@@ -41,15 +42,14 @@ const GlobalStyle = createGlobalStyle`
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Montserrat', sans-serif; /* Different font for headings */
+    font-family: 'Montserrat', sans-serif;
     color: ${props => props.theme.primaryColor};
   }
 `;
 
 const MainContent = styled.main`
   flex: 1;
-  padding: 1rem 0; /* Add some vertical padding, horizontal will be handled by page containers */
-  /* padding-bottom needs to be adjusted if Footer height changes */
+  padding: 1rem 0;
 `;
 
 function App() {
@@ -63,6 +63,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/projects" element={<Projects />} />
+            <Route path="/experience" element={<Experience />} /> {/* Added Experience route */}
             <Route path="/contact" element={<Contact />} />
           </Routes>
         </MainContent>

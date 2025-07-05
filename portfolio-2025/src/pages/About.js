@@ -2,7 +2,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import PageContainer from '../components/PageContainer';
-import ResumeButton from '../components/ResumeButton';
+// import ResumeButton from '../components/ResumeButton'; // Removed ResumeButton import
 
 const AboutSection = styled.section`
   background-color: ${props => props.theme.cardBackgroundColor};
@@ -119,7 +119,7 @@ const About = () => {
             <SkillItem>Responsive Web Design</SkillItem>
           </SkillList>
         </SkillsSection>
-        <ResumeButton filePath="/resume_placeholder.pdf" /> {/* Update filePath if your resume is named differently */}
+        {/* <ResumeButton filePath="/resume_placeholder.pdf" /> Removed ResumeButton from here */}
       </AboutSection>
     </PageContainer>
   );

@@ -11,8 +11,8 @@ const mockTheme = {
   // Add other theme properties
 };
 
-// Mock ResumeButton
-jest.mock('../components/ResumeButton', () => () => <a href="/resume_placeholder.pdf" download>Mocked Resume Button</a>);
+// No longer mocking ResumeButton as it's removed from this page
+// jest.mock('../components/ResumeButton', () => () => <a href="/resume_placeholder.pdf" download>Mocked Resume Button</a>);
 
 describe('About Page', () => {
   test('renders "About Me" heading', () => {
@@ -57,12 +57,14 @@ describe('About Page', () => {
     // Add more skill checks if necessary
   });
 
-  test('renders mocked ResumeButton', () => {
+  test('does not render ResumeButton', () => {
     render(
       <ThemeProvider theme={mockTheme}>
         <About />
       </ThemeProvider>
     );
-    expect(screen.getByText(/Mocked Resume Button/i)).toBeInTheDocument();
+    // Check that the mocked text (or any specific ResumeButton identifier) is NOT present
+    expect(screen.queryByText(/Mocked Resume Button/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Download Resume/i })).not.toBeInTheDocument();
   });
 });
